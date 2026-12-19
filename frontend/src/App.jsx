@@ -11,7 +11,7 @@ function App() {
   const [isEdit, setIsEdit] = useState(false)
   const [editId, setEditId] = useState('')
 
-  const BASE_URL = 'http://127.0.0.1:8000'
+  const BASE_URL = 'https://student-management-jxnb.onrender.com'
 
 
   // console.log(id, name, course)

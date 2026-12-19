@@ -32,6 +32,10 @@ class Student(BaseModel):
     name: str = None
     course: str = None
 
+@app.get('/')
+def home():
+    return {'message': 'Student Management API is running'}
+
 #get all students
 @app.get('/students')
 def get_all_students():
