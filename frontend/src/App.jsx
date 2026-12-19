@@ -36,14 +36,21 @@ function App() {
   function saveCourse(event) {
     setCourse(event.target.value)
   }
-  async function submitForm() {
+  async function submitForm(event) {
+    event.preventDefault()
     if (isEdit) {
-      const response = await axios.put(`${BASE_URL}/${editId}`, { id: id, name: name, course: course })
+      const response = await axios.put(`${BASE_URL}/students/${editId}`, { id: Number(id), name: name, course: course })
       window.alert(response.data.detail)
+      setIsEdit(false)
+      setEditId('')
     } else {
-      const response = await axios.post(`${BASE_URL}/students`, { id: id, name: name, course: course })
+      const response = await axios.post(`${BASE_URL}/students`, { id: Number(id), name: name, course: course })
       window.alert(response.data.detail)
     }
+    setId('')
+    setName('')
+    setCourse('')
+    fetchAllStudents()
   }
   function editData(s) {
     setEditId(s.id)
@@ -62,11 +69,11 @@ function App() {
   return (
     <div className='container'>
       <h1>Student Management System</h1>
-      <form className='student-form'>
+      <form className='student-form' onSubmit={submitForm}>
         <input type="number" placeholder='ID' onChange={saveId} value={id} />
         <input type="text" placeholder='Name' onChange={saveName} value={name} />
         <input type="text" placeholder='Course' onChange={saveCourse} value={course} />
-        <button onClick={submitForm}>{isEdit ? 'Update' : 'Submit'}</button>
+        <button type="submit">{isEdit ? 'Update' : 'Submit'}</button>
       </form>
       <table>
         <thead>
@@ -81,7 +88,7 @@ function App() {
         <tbody>
           {students.map((s) => {
             return (
-              <tr>
+              <tr key={s.id}>
                 <td>{s.id}</td>
                 <td>{s.name}</td>
                 <td>{s.course}</td>

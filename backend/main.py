@@ -103,13 +103,16 @@ def update_student_record(id: int, student: Student):
 @app.patch('/students/{id}')
 def partial_update(id: int, student: Student):
     cursor = connection.cursor()
+    current_id = id
     if(student.id != None):
-        cursor.execute('UPDATE STUDENTS SET id=%s WHERE id=%s', (student.id, id))
+        cursor.execute('UPDATE STUDENTS SET id=%s WHERE id=%s', (student.id, current_id))
+        current_id = student.id
     if(student.name != None):
-        cursor.execute('UPDATE STUDENTS SET name=%s WHERE id=%s', (student.name, id))
+        cursor.execute('UPDATE STUDENTS SET name=%s WHERE id=%s', (student.name, current_id))
     if(student.course != None):
-        cursor.execute('UPDATE STUDENTS SET course=%s WHERE id=%s', (student.course, id))
+        cursor.execute('UPDATE STUDENTS SET course=%s WHERE id=%s', (student.course, current_id))
     if(cursor.rowcount == 0):
+        cursor.close()
         raise HTTPException(status_code=400, detail='Invalid ID')
     connection.commit()
     cursor.close()
@@ -127,4 +130,4 @@ def delete_student_record(id: int):
         raise HTTPException(status_code=404, detail='ID not found!')
     connection.commit()
     cursor.close()
-    return HTTPException(status_code=200, detail= 'Student deleted successfully')
+    return {'detail': 'Student deleted successfully'}
