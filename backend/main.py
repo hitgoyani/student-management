@@ -1,7 +1,11 @@
+import os
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 import psycopg2
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
+
+load_dotenv()
 
 app = FastAPI()
 
@@ -14,14 +18,15 @@ app.add_middleware(
 )
 
 
-connection = psycopg2.connect(
-    host = 'localhost',
-    port = '5432',
-    database = 'postgres',
-    user = 'postgres',
-    password = 'hit'
-)
+# connection = psycopg2.connect(
+#     host = 'localhost',
+#     port = '5432',
+#     database = 'postgres',
+#     user = 'postgres',
+#     password = 'hit'
+# )
 
+connection = psycopg2.connect(os.getenv('DATABASE_URL'))
 class Student(BaseModel):
     id: int = None
     name: str = None
